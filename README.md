@@ -40,7 +40,7 @@ flowchart LR
 ## 🛠️ Tecnologias Utilizadas
 
 ### Back-end (`/backend`)
-- **Python 3.11+** & **FastAPI** — API REST assíncrona e validação de contratos com **Pydantic**.
+- **Python 3.11+** & **FastAPI** — API REST assíncrona com documentação automática OpenAPI/Swagger e validação de contratos via **Pydantic**.
 - **PyMuPDF (`fitz`)** — Leitura rápida de texto em memória (`BytesIO`) sem armazenamento em disco.
 - **Google GenAI SDK** — Extração inteligente com resposta tipada em JSON.
 - **Pandas & OpenPyXL** — Tratamento tabular e geração de arquivos `.xlsx`.
@@ -67,7 +67,7 @@ docflow-ai/
 ├── frontend/                 # Aplicação Web em Vue 3
 │   ├── src/
 │   │   ├── assets/css/       # Estilos modulares (variáveis, layout, componentes)
-│   │   ├── components/       # Componentes reutilizáveis (DropZone, DataTable)
+│   │   ├── components/       # Componentes reutiláveis (DropZone, DataTable)
 │   │   └── services/         # Integração com a API
 │   └── .env.example
 └── README.md
@@ -105,7 +105,7 @@ cp .env.example .env
 # Inicie o servidor de desenvolvimento
 uvicorn app.main:app --reload
 ```
-A API estará disponível em `http://localhost:8000` e a documentação interativa (Swagger) em `http://localhost:8000/docs`.
+A API estará disponível em `http://localhost:8000`.
 
 ### 2. Configurando o Front-end
 
@@ -126,12 +126,8 @@ Acesse a interface no navegador pelo endereço indicado no terminal (geralmente 
 
 ---
 
-## 🤝 Como Contribuir
+## 📖 Documentação Interativa da API (Swagger / OpenAPI)
 
-Contribuições são muito bem-vindas! Se você quiser sugerir melhorias, novos extratores (ex: suporte a OCR para PDFs escaneados/imagens) ou ajustes na interface:
+O back-end conta com documentação interativa gerada automaticamente pelo FastAPI via **Swagger UI**. Com o servidor em execução, acesse:
 
-1. Faça um **Fork** deste repositório.
-2. Crie uma branch para sua feature (`git checkout -b feat/nova-funcionalidade`).
-3. Faça o commit das suas alterações (`git commit -m 'feat: adiciona suporte a OCR'`).
-4. Envie para a branch (`git push origin feat/nova-funcionalidade`).
-5. Abra um **Pull Request** descrevendo o problema resolvido e como testar.
+- **Swagger UI:** 
