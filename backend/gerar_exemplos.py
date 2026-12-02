@@ -1,5 +1,5 @@
 import os
-import fitz
+import pymupdf
 
 SAMPLES_DIR = "samples"
 os.makedirs(SAMPLES_DIR, exist_ok=True)
@@ -55,7 +55,7 @@ DOCUMENTOS_FICTICIOS = {
 
 for nome, texto in DOCUMENTOS_FICTICIOS.items():
     caminho = os.path.join(SAMPLES_DIR, nome)
-    doc = fitz.open()
+    doc = pymupdf.open()
     pagina = doc.new_page()
     pagina.insert_text((50, 60), texto.strip(), fontsize=11, fontname="helv")
     doc.save(caminho)
