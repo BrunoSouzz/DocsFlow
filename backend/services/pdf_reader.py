@@ -1,9 +1,9 @@
-import fitz  # PyMuPDF
+import pymupdf  # PyMuPDF
 
 
 def extrair_texto_pdf(conteudo_bytes: bytes, nome_arquivo: str) -> str:
     try:
-        doc = fitz.open(stream=conteudo_bytes, filetype="pdf")
+        doc = pymupdf.open(stream=conteudo_bytes, filetype="pdf")
     except Exception as e:
         raise ValueError(f"Não foi possível abrir o PDF '{nome_arquivo}': {str(e)}")
 
